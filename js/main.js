@@ -223,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // 이 사이트에는 서버가 없습니다.
       // 그래서 입력값만 확인한 뒤, 아래 이메일로 직접 보내 달라고 안내합니다.
       showStatus(
-        "입력값을 확인했습니다. 실제 전송은 아직 연결되어 있지 않으니 hello@example.com 으로 보내 주세요.",
+        "입력값을 확인했습니다. 실제 전송은 아직 연결되어 있지 않으니 xodnrntrnt29@gmail.com 으로 보내 주세요.",
         "is-ok"
       );
       form.reset();
