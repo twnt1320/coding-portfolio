@@ -107,8 +107,9 @@ ul {
 
 /* JavaScript가 스크롤 후 이 클래스를 붙입니다 */
 .site-header.is-scrolled {
-  /* 스크롤 뒤에는 헤더를 더 불투명하게 해서, 뒤 배경이 비치지 않게 합니다 */
-  background: rgba(246, 241, 232, 0.97);
+  /* 스크롤 뒤에는 헤더를 단색으로 바꿔, 뒤의 어두운 첫 화면이 비치지 않게 합니다 */
+  background: var(--bg);
+  backdrop-filter: none;
   border-bottom-color: var(--line);
 }
 
@@ -264,8 +265,8 @@ ul {
 
 .hero-title {
   font-family: var(--serif);
-  font-size: clamp(2.15rem, 7vw, 5.4rem);
-  line-height: 1.15;
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  line-height: 1.05;
   font-weight: 600;
   margin-bottom: 22px;
   /* 한글 단어가 중간에서 잘리지 않게 합니다 */
@@ -742,7 +743,8 @@ ul {
   }
 
   .hero-title {
-    font-size: clamp(2rem, 9vw, 2.6rem);
+    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+    line-height: 1.2;
   }
 
   .btn {
