@@ -42,7 +42,7 @@ python3 -m http.server 8000
 
 - 이름, 소개 문장, 프로젝트 설명은 `index.html`에서 수정합니다.
 - 색과 간격은 `css/styles.css` 맨 위의 `:root` 값을 바꾸면 됩니다.
-- 연락처의 `hello@example.com`은 실제 이메일로 바꿔 주세요.
+- 연락처 이메일은 `xodnrntrnt29@gmail.com`이며, 클릭하면 메일 작성 화면이 열립니다.
 - 프로젝트 카드는 예시입니다. 실제 작업물 제목과 설명으로 교체하면 됩니다.
 
 ## 주요 기능
