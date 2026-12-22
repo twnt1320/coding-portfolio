@@ -107,6 +107,8 @@ ul {
 
 /* JavaScript가 스크롤 후 이 클래스를 붙입니다 */
 .site-header.is-scrolled {
+  /* 스크롤 뒤에는 헤더를 더 불투명하게 해서, 뒤 배경이 비치지 않게 합니다 */
+  background: rgba(246, 241, 232, 0.97);
   border-bottom-color: var(--line);
 }
 
@@ -262,10 +264,13 @@ ul {
 
 .hero-title {
   font-family: var(--serif);
-  font-size: clamp(2.6rem, 7vw, 5.4rem);
-  line-height: 1.05;
+  font-size: clamp(2.15rem, 7vw, 5.4rem);
+  line-height: 1.15;
   font-weight: 600;
   margin-bottom: 22px;
+  /* 한글 단어가 중간에서 잘리지 않게 합니다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .hero-text {
@@ -300,6 +305,7 @@ ul {
   font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 1.15;
   margin: 8px 0 12px;
+  word-break: keep-all;
 }
 
 .section-lead {
@@ -588,6 +594,9 @@ ul {
 }
 
 .footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
 }
 
@@ -730,6 +739,10 @@ ul {
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 2.6rem);
   }
 
   .btn {

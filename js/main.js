@@ -50,6 +50,27 @@ document.addEventListener("DOMContentLoaded", function () {
         setMenuOpen(false);
       }
     });
+
+    // 메뉴 바깥을 누르면 닫습니다.
+    document.addEventListener("click", function (event) {
+      const menuIsOpen = navToggle.getAttribute("aria-expanded") === "true";
+      if (!menuIsOpen) {
+        return;
+      }
+
+      const clickedInsideMenu = siteNav.contains(event.target);
+      const clickedToggle = navToggle.contains(event.target);
+      if (!clickedInsideMenu && !clickedToggle) {
+        setMenuOpen(false);
+      }
+    });
+
+    // 화면이 넓어져 데스크톱 메뉴로 바뀌면 모바일 메뉴를 닫습니다.
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 720) {
+        setMenuOpen(false);
+      }
+    });
   }
 
   /* ---------- 맨 위로: 헤더 높이만큼 어긋나지 않게 페이지 맨 위로 이동합니다 ---------- */
@@ -171,9 +192,13 @@ document.addEventListener("DOMContentLoaded", function () {
       nameInput.classList.remove("is-invalid");
       emailInput.classList.remove("is-invalid");
       messageInput.classList.remove("is-invalid");
+      nameInput.removeAttribute("aria-invalid");
+      emailInput.removeAttribute("aria-invalid");
+      messageInput.removeAttribute("aria-invalid");
 
       if (!name) {
         nameInput.classList.add("is-invalid");
+        nameInput.setAttribute("aria-invalid", "true");
         showStatus("이름을 입력해 주세요.", "is-error");
         nameInput.focus();
         return;
@@ -181,6 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (!isValidEmail(email)) {
         emailInput.classList.add("is-invalid");
+        emailInput.setAttribute("aria-invalid", "true");
         showStatus("올바른 이메일 주소를 입력해 주세요.", "is-error");
         emailInput.focus();
         return;
@@ -188,6 +214,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (message.length < 10) {
         messageInput.classList.add("is-invalid");
+        messageInput.setAttribute("aria-invalid", "true");
         showStatus("메시지는 10자 이상 적어 주세요.", "is-error");
         messageInput.focus();
         return;
@@ -200,6 +227,16 @@ document.addEventListener("DOMContentLoaded", function () {
         "is-ok"
       );
       form.reset();
+    });
+
+    // 다시 입력을 시작하면 이전 오류 표시와 안내 문구를 지웁니다.
+    ["name", "email", "message"].forEach(function (fieldId) {
+      const field = document.getElementById(fieldId);
+      field.addEventListener("input", function () {
+        field.classList.remove("is-invalid");
+        field.removeAttribute("aria-invalid");
+        showStatus("");
+      });
     });
   }
 });
