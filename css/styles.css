@@ -42,6 +42,9 @@ body {
   color: var(--ink);
   background: var(--bg);
   line-height: 1.7;
+  /* 한글은 띄어쓰기 단위로 줄을 바꿉니다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 img {
@@ -742,10 +745,6 @@ ul {
     align-items: flex-start;
   }
 
-  .hero-title {
-    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
-    line-height: 1.2;
-  }
 
   .btn {
     width: 100%;
@@ -753,5 +752,13 @@ ul {
 
   .contact-form .btn-primary {
     width: 100%;
+  }
+}
+
+/* 아주 좁은 화면에서만 첫 화면 제목을 조금 줄입니다 */
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 2.15rem;
+    line-height: 1.2;
   }
 }
