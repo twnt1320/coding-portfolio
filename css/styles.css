@@ -42,9 +42,6 @@ body {
   color: var(--ink);
   background: var(--bg);
   line-height: 1.7;
-  /* 한글은 띄어쓰기 단위로 줄을 바꿉니다 */
-  word-break: keep-all;
-  overflow-wrap: break-word;
 }
 
 img {
@@ -675,6 +672,12 @@ ul {
 
 /* ---------- 14. 모바일 ---------- */
 @media (max-width: 720px) {
+  body {
+    /* 좁은 화면에서 한글 단어가 중간에서 잘리지 않게 합니다 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
   .container {
     width: min(1120px, calc(100% - 28px));
   }
