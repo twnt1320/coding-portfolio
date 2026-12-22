@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function scrollToTop(event) {
     event.preventDefault();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", "#home");
     setMenuOpen(false);
   }
 
