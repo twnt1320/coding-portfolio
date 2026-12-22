@@ -32,6 +32,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* 고정 헤더 아래로 섹션 제목이 가려지지 않게 여유를 둡니다 */
+  scroll-padding-top: calc(var(--header-h) + 20px);
 }
 
 body {
@@ -282,6 +284,7 @@ ul {
 /* ---------- 6. 공통 섹션 ---------- */
 .section {
   padding: 96px 0;
+  scroll-margin-top: 12px;
 }
 
 .section-alt {

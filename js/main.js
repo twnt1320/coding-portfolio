@@ -52,6 +52,24 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* ---------- 맨 위로: 헤더 높이만큼 어긋나지 않게 페이지 맨 위로 이동합니다 ---------- */
+  const backToTop = document.getElementById("back-to-top");
+  const logoLink = document.querySelector(".logo");
+
+  function scrollToTop(event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setMenuOpen(false);
+  }
+
+  if (backToTop) {
+    backToTop.addEventListener("click", scrollToTop);
+  }
+
+  if (logoLink) {
+    logoLink.addEventListener("click", scrollToTop);
+  }
+
   /* ---------- 스크롤: 헤더 그림자 + 현재 메뉴 ---------- */
   function updateHeader() {
     if (window.scrollY > 8) {
@@ -175,15 +193,12 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       // 이 사이트에는 서버가 없습니다.
-      // 입력값을 메일 앱으로 넘겨, 사용자가 직접 보내도록 합니다.
-      const subject = encodeURIComponent("포트폴리오 문의: " + name);
-      const body = encodeURIComponent(
-        "이름: " + name + "\n이메일: " + email + "\n\n" + message
+      // 그래서 입력값만 확인한 뒤, 아래 이메일로 직접 보내 달라고 안내합니다.
+      showStatus(
+        "입력값을 확인했습니다. 실제 전송은 아직 연결되어 있지 않으니 hello@example.com 으로 보내 주세요.",
+        "is-ok"
       );
-
-      showStatus("입력값을 확인했습니다. 메일 앱이 열리면 내용을 보내 주세요.", "is-ok");
-      window.location.href =
-        "mailto:hello@example.com?subject=" + subject + "&body=" + body;
+      form.reset();
     });
   }
 });
