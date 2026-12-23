@@ -93,6 +93,11 @@ ul {
   margin: 0 auto;
 }
 
+/* 프로젝트 네 장을 한 줄에 두기 위해 이 구역만 조금 더 넓게 씁니다 */
+.container-wide {
+  width: min(1360px, calc(100% - 48px));
+}
+
 /* ---------- 3. 헤더 / 내비게이션 ---------- */
 .site-header {
   position: sticky;
@@ -370,8 +375,7 @@ ul {
 }
 
 /* ---------- 8. 기술 ---------- */
-.skill-grid,
-.project-grid {
+.skill-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
@@ -432,8 +436,19 @@ ul {
 }
 
 /* ---------- 9. 프로젝트 ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
 .project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   overflow: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -444,7 +459,7 @@ ul {
 }
 
 .project-visual {
-  min-height: 150px;
+  aspect-ratio: 16 / 10;
   display: grid;
   place-items: end start;
   padding: 18px;
@@ -470,19 +485,28 @@ ul {
 
 /* 코모레비 카드 상단: 홈페이지 스크린샷. 원본 16:10 비율을 유지합니다 */
 .project-shot {
+  position: relative;
+  width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  flex-shrink: 0;
   background: #1c1917;
 }
 
 .project-shot img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: top center;
 }
 
 .project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 22px;
 }
 
@@ -512,6 +536,7 @@ ul {
 
 .project-body .btn {
   margin-top: 18px;
+  align-self: flex-start;
 }
 
 /* ---------- 10. 연락처 ---------- */
@@ -674,17 +699,19 @@ ul {
 @media (max-width: 960px) {
   .about-grid,
   .contact-grid,
-  .skill-grid,
-  .project-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .project-grid {
+  .skill-grid {
     grid-template-columns: 1fr 1fr;
   }
 
   .skill-grid .skill-card:last-child {
     grid-column: 1 / -1;
+  }
+}
+
+/* 카드가 너무 좁아지지 않도록, 넓은 데스크톱에서만 네 열로 둡니다 */
+@media (max-width: 1199px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -698,6 +725,10 @@ ul {
 
   .container {
     width: min(1120px, calc(100% - 28px));
+  }
+
+  .container-wide {
+    width: min(1360px, calc(100% - 28px));
   }
 
   .nav-toggle {
@@ -754,6 +785,10 @@ ul {
   .skill-grid .skill-card:last-child {
     grid-template-columns: 1fr;
     grid-column: auto;
+  }
+
+  .project-body .btn {
+    align-self: stretch;
   }
 
   .section {
