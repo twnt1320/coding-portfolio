@@ -468,8 +468,18 @@ ul {
   background: linear-gradient(135deg, #1d2430, #4d6280);
 }
 
-.project-visual-d {
-  background: linear-gradient(135deg, #243028, #8a6a3b);
+/* 코모레비 카드 상단: 홈페이지 스크린샷. 원본 16:10 비율을 유지합니다 */
+.project-shot {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1c1917;
+}
+
+.project-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .project-body {
