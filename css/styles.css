@@ -468,6 +468,10 @@ ul {
   background: linear-gradient(135deg, #1d2430, #4d6280);
 }
 
+.project-visual-d {
+  background: linear-gradient(135deg, #243028, #8a6a3b);
+}
+
 .project-body {
   padding: 22px;
 }
@@ -494,6 +498,10 @@ ul {
   background: var(--bg);
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+.project-body .btn {
+  margin-top: 18px;
 }
 
 /* ---------- 10. 연락처 ---------- */
