@@ -4,8 +4,7 @@
   1) 모바일 메뉴 열기/닫기
   2) 스크롤에 따른 헤더 스타일과 현재 메뉴 표시
   3) 요소가 화면에 들어올 때 부드럽게 나타나기
-  4) 기술 막대 채우기
-  5) 연락 폼 입력값 확인
+  4) 연락 폼 입력값 확인
 */
 
 // HTML이 모두 준비된 뒤에 코드를 실행합니다.
@@ -127,7 +126,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* ---------- 스크롤 등장 효과 ---------- */
   const revealItems = document.querySelectorAll(".reveal");
-  const skillBars = document.querySelectorAll(".skill-bar");
 
   // IntersectionObserver: 요소가 화면에 보이는지 감시합니다.
   const observer = new IntersectionObserver(
@@ -138,14 +136,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         entry.target.classList.add("is-visible");
-
-        // 기술 막대라면 data-level 값만큼 채웁니다.
-        if (entry.target.classList.contains("skill-bar")) {
-          const level = entry.target.getAttribute("data-level") || "0";
-          entry.target.style.setProperty("--level", level + "%");
-          entry.target.classList.add("is-filled");
-        }
-
         observer.unobserve(entry.target);
       });
     },
@@ -156,10 +146,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   revealItems.forEach(function (item) {
     observer.observe(item);
-  });
-
-  skillBars.forEach(function (bar) {
-    observer.observe(bar);
   });
 
   /* ---------- 연락 폼 검사 ---------- */
@@ -223,7 +209,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // 이 사이트에는 서버가 없습니다.
       // 그래서 입력값만 확인한 뒤, 아래 이메일로 직접 보내 달라고 안내합니다.
       showStatus(
-        "입력값을 확인했습니다. 실제 전송은 아직 연결되어 있지 않으니 xodnrntrnt29@gmail.com 으로 보내 주세요.",
+        "입력값을 확인했습니다. 이 폼은 메시지를 보내지 않으니 xodnrntrnt29@gmail.com 으로 보내 주세요.",
         "is-ok"
       );
       form.reset();
