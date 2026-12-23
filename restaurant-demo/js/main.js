@@ -241,7 +241,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (hoursToday && todayRow) {
-    const todayHours = todayRow.querySelector("td").textContent;
+    const hourParts = todayRow.querySelectorAll("td span");
+    const todayHours = hourParts.length
+      ? Array.from(hourParts).map(function (part) { return part.textContent; }).join(" · ")
+      : todayRow.querySelector("td").textContent;
     hoursToday.textContent = "오늘은 " + dayNames[today] + "입니다. " + todayHours;
   }
 

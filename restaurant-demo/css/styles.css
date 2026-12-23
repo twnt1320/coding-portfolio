@@ -552,6 +552,14 @@ ul {
   text-align: right;
 }
 
+.hours-table td span {
+  white-space: nowrap;
+}
+
+.hours-table td span + span::before {
+  content: " · ";
+}
+
 .hours-table tr.is-today {
   background: rgba(141, 59, 50, 0.08);
 }
@@ -869,6 +877,11 @@ body.lightbox-open .site-header {
   font-size: 0.92rem;
 }
 
+.dialog-actions {
+  display: grid;
+  gap: 8px;
+}
+
 .form-status.is-ok {
   color: #1d6a3a;
 }
@@ -992,12 +1005,155 @@ body.lightbox-open .site-header {
   .btn {
     width: 100%;
   }
+
+  /* 휴대폰에서는 예약 창이 화면 안에 머물고, 닫기 버튼은 위에 남습니다 */
+  .reserve-dialog {
+    max-height: calc(100dvh - 16px);
+    scroll-padding-top: 76px;
+    scroll-padding-bottom: 92px;
+  }
+
+  .reserve-form {
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .dialog-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-bottom: 8px;
+    background: var(--card);
+  }
+
+  .field textarea {
+    min-height: 84px;
+  }
+
+  /* 빈 오류 칸이 간격을 넓히지 않게 하고, 확인 버튼은 창 아래에 남깁니다 */
+  .field-error {
+    min-height: 0;
+  }
+
+  .field-error:empty {
+    display: none;
+  }
+
+  .dialog-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: 4px -16px -16px;
+    padding: 10px 16px 16px;
+    background: var(--card);
+    box-shadow: 0 -10px 18px rgba(44, 34, 28, 0.06);
+  }
+
+  .form-status:empty {
+    display: none;
+  }
+
+  /* 좁은 화면에서는 이전·다음 버튼이 사진을 가리지 않게 아래에 둡니다 */
+  .lightbox {
+    padding: 16px;
+  }
+
+  .lightbox-dialog {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "close close"
+      "image image"
+      "caption caption"
+      "prev next";
+  }
+
+  .lightbox-close {
+    grid-area: close;
+  }
+
+  .lightbox-dialog img {
+    grid-area: image;
+    width: 100%;
+    max-height: 62vh;
+  }
+
+  .lightbox-caption {
+    grid-area: caption;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    position: static;
+    top: auto;
+  }
+
+  .lightbox-prev {
+    grid-area: prev;
+    justify-self: start;
+  }
+
+  .lightbox-next {
+    grid-area: next;
+    justify-self: end;
+  }
 }
 
 @media (max-width: 420px) {
   .gallery-grid,
   .field-row {
     grid-template-columns: 1fr;
+  }
+
+  .hours-table th,
+  .hours-table td {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .hours-table th {
+    padding-bottom: 2px;
+    border-bottom: 0;
+  }
+
+  .hours-table td {
+    padding-top: 0;
+  }
+
+  .hours-table td span + span {
+    display: block;
+  }
+
+  .hours-table td span + span::before {
+    content: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-inner {
+    padding: 36px 0 28px;
+  }
+
+  .hero h1 {
+    font-size: 2.05rem;
+    line-height: 1.22;
+  }
+
+  .hero-actions {
+    margin-top: 18px;
+  }
+
+  .menu-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-btn {
+    width: 100%;
   }
 }
 

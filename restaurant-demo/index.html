@@ -342,27 +342,27 @@
                 </tr>
                 <tr data-day="2">
                   <th scope="row">화요일</th>
-                  <td>11:30–14:30 · 17:30–21:30</td>
+                  <td><span>11:30–14:30</span> <span>17:30–21:30</span></td>
                 </tr>
                 <tr data-day="3">
                   <th scope="row">수요일</th>
-                  <td>11:30–14:30 · 17:30–21:30</td>
+                  <td><span>11:30–14:30</span> <span>17:30–21:30</span></td>
                 </tr>
                 <tr data-day="4">
                   <th scope="row">목요일</th>
-                  <td>11:30–14:30 · 17:30–21:30</td>
+                  <td><span>11:30–14:30</span> <span>17:30–21:30</span></td>
                 </tr>
                 <tr data-day="5">
                   <th scope="row">금요일</th>
-                  <td>11:30–14:30 · 17:30–21:30</td>
+                  <td><span>11:30–14:30</span> <span>17:30–21:30</span></td>
                 </tr>
                 <tr data-day="6">
                   <th scope="row">토요일</th>
-                  <td>12:00–21:00</td>
+                  <td><span>12:00–21:00</span></td>
                 </tr>
                 <tr data-day="0">
                   <th scope="row">일요일</th>
-                  <td>12:00–21:00</td>
+                  <td><span>12:00–21:00</span></td>
                 </tr>
               </tbody>
             </table>
@@ -527,8 +527,10 @@
           <textarea id="guest-note" name="note" rows="3" maxlength="200" placeholder="알레르기나 좌석 요청이 있으면 적어 주세요"></textarea>
         </div>
 
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <button class="btn btn-reserve" type="submit">문의 내용 확인</button>
+        <div class="dialog-actions">
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="btn btn-reserve" type="submit">문의 내용 확인</button>
+        </div>
       </form>
     </dialog>
 
