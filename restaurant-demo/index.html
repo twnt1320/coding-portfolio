@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 휴대폰 화면 너비에 맞춰 보여 주기 위한 설정입니다 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="가상 음식점 코모레비의 포트폴리오 홈페이지입니다. 실제 매장이 아닙니다."
+    />
+    <title>코모레비 | 가상 일본 음식점</title>
+
+    <!-- 일본 전통 분위기의 명조 글꼴과, 읽기 쉬운 본문 글꼴을 불러옵니다 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <!-- 실제 음식점으로 오해하지 않도록, 모든 화면 맨 위에 가상 매장임을 알립니다 -->
+    <p class="demo-banner">
+      포트폴리오용 가상 음식점입니다. 실제 매장이 아니며, 예약과 방문은 받지 않습니다.
+    </p>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#home" aria-label="코모레비 첫 화면으로 이동">
+          <span class="logo-mark" aria-hidden="true">木</span>
+          <span class="logo-text">
+            <strong>코모레비</strong>
+            <small>木漏れ日</small>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="메뉴 열기"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+          <ul class="nav-list">
+            <li><a href="#about">소개</a></li>
+            <li><a href="#menu">메뉴</a></li>
+            <li><a href="#gallery">갤러리</a></li>
+            <li><a href="#hours">영업시간</a></li>
+            <li><a href="#location">위치</a></li>
+          </ul>
+          <!-- 예약 문의 버튼: 누르면 예약 창이 열립니다 -->
+          <button class="btn btn-reserve" type="button" data-open-reserve>
+            예약 문의
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ========== 1. 메인 화면 ========== -->
+      <section class="hero" id="home">
+        <img
+          class="hero-image"
+          src="assets/images/hero-kaiseki.jpg"
+          alt="가상 음식점 코모레비의 계절 가이세키 상차림"
+        />
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <p class="hero-kicker">가상 료테이 · Seasonal Kaiseki</p>
+          <h1>나무 사이로 스미는 빛처럼,<br />계절의 맛을 천천히.</h1>
+          <p class="hero-text">
+            코모레비는 포트폴리오를 위해 만든 가상의 일본 음식점입니다.
+            따뜻한 나무와 차분한 조명 아래에서, 제철 재료로 차린 한 상을
+            상상해 보실 수 있습니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#menu">메뉴 보기</a>
+            <button class="btn btn-reserve" type="button" data-open-reserve>
+              예약 문의
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 2. 음식점 소개 ========== -->
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <p class="section-kicker">About</p>
+            <h2>음식점 소개</h2>
+            <p class="section-lead">
+              코모레비(木漏れ日)는 나뭇잎 사이로 들어오는 햇빛을 뜻합니다.
+            </p>
+            <p>
+              이 홈페이지의 코모레비는 실제 가게가 아닙니다. 일본의 전통
+              료테이처럼, 조용한 식사와 계절의 흐름을 보여 주기 위해 만든
+              연습용 가상 음식점입니다.
+            </p>
+            <p>
+              상차림은 사시미, 구이, 튀김, 따뜻한 달걀찜처럼 한 가지씩
+              천천히 내는 구성을 가정했습니다. 화려한 장식보다 재료의 결과
+              그릇의 여백을 중요하게 두었습니다.
+            </p>
+            <ul class="about-points">
+              <li>
+                <strong>제철 재료</strong>
+                <span>그달의 생선과 채소를 중심으로 메뉴를 바꿉니다.</span>
+              </li>
+              <li>
+                <strong>조용한 자리</strong>
+                <span>대화가 편안하도록 좌석 간격을 넓게 둡니다.</span>
+              </li>
+              <li>
+                <strong>가상 운영</strong>
+                <span>주소, 전화번호, 가격은 모두 예시입니다.</span>
+              </li>
+            </ul>
+          </div>
+          <figure class="about-photo">
+            <img
+              src="assets/images/interior.jpg"
+              alt="나무 테이블과 창호지가 있는 가상 음식점 실내"
+              width="1280"
+              height="720"
+            />
+            <figcaption>가상으로 구성한 코모레비의 식사 공간</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ========== 3. 음식 메뉴와 가격 ========== -->
+      <section class="section section-alt" id="menu">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-kicker">Menu</p>
+            <h2>음식 메뉴와 가격</h2>
+            <p class="section-lead">
+              아래 메뉴와 가격은 포트폴리오용 예시입니다. 실제 판매 가격이 아닙니다.
+            </p>
+          </header>
+
+          <!-- 메뉴 분류 버튼. JavaScript가 해당 분류만 보여 줍니다 -->
+          <div class="menu-filters" role="tablist" aria-label="메뉴 분류">
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">전체</button>
+            <button class="filter-btn" type="button" data-filter="course" role="tab" aria-selected="false">코스</button>
+            <button class="filter-btn" type="button" data-filter="dish" role="tab" aria-selected="false">요리</button>
+            <button class="filter-btn" type="button" data-filter="side" role="tab" aria-selected="false">곁들임</button>
+          </div>
+
+          <div class="menu-list">
+            <article class="menu-item" data-category="course">
+              <img src="assets/images/hero-kaiseki.jpg" alt="점심 가이세키 상차림" width="1280" height="720" />
+              <div>
+                <p class="menu-category">코스</p>
+                <h3>점심 가이세키</h3>
+                <p>사시미, 구이, 밥, 국, 작은 후식까지 이어지는 점심 코스입니다.</p>
+              </div>
+              <p class="menu-price">48,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="course">
+              <img src="assets/images/interior.jpg" alt="저녁 식사를 위한 조용한 좌석" width="1280" height="720" />
+              <div>
+                <p class="menu-category">코스</p>
+                <h3>저녁 코모레비 코스</h3>
+                <p>제철 요리 일곱 가지를 순서대로 내는 저녁 코스입니다.</p>
+              </div>
+              <p class="menu-price">98,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="course">
+              <img src="assets/images/wagyu.jpg" alt="저녁 특별 코스에 오르는 와규 구이" width="1152" height="864" />
+              <div>
+                <p class="menu-category">코스</p>
+                <h3>계절 특별 코스</h3>
+                <p>와규와 제철 생선을 함께 내는 저녁 한정 코스입니다.</p>
+              </div>
+              <p class="menu-price">128,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="dish">
+              <img src="assets/images/sashimi.jpg" alt="참치와 연어, 흰살 생선 사시미" width="1152" height="864" />
+              <div>
+                <p class="menu-category">요리</p>
+                <h3>모둠 사시미</h3>
+                <p>참치, 연어, 흰살 생선을 한 접시에 담았습니다.</p>
+              </div>
+              <p class="menu-price">42,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="dish">
+              <img src="assets/images/grilled-fish.jpg" alt="소금구이 생선과 레몬, 간 무" width="1152" height="864" />
+              <div>
+                <p class="menu-category">요리</p>
+                <h3>제철 생선 소금구이</h3>
+                <p>그날 들어온 생선을 소금에 구워 레몬과 함께 냅니다.</p>
+              </div>
+              <p class="menu-price">28,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="dish">
+              <img src="assets/images/tempura.jpg" alt="새우와 채소 튀김" width="1152" height="864" />
+              <div>
+                <p class="menu-category">요리</p>
+                <h3>제철 튀김</h3>
+                <p>새우와 계절 채소를 얇은 튀김옷으로 바삭하게 튀깁니다.</p>
+              </div>
+              <p class="menu-price">26,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="dish">
+              <img src="assets/images/wagyu.jpg" alt="돌판에 올린 와규 구이" width="1152" height="864" />
+              <div>
+                <p class="menu-category">요리</p>
+                <h3>와규 구이</h3>
+                <p>와규를 짧게 구워 구운 채소와 함께 냅니다.</p>
+              </div>
+              <p class="menu-price">62,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="dish">
+              <img src="assets/images/chawanmushi.jpg" alt="김이 오르는 차완무시" width="1152" height="864" />
+              <div>
+                <p class="menu-category">요리</p>
+                <h3>차완무시</h3>
+                <p>부드러운 달걀찜에 버섯과 당근을 넣었습니다.</p>
+              </div>
+              <p class="menu-price">14,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="dish">
+              <img src="assets/images/seasonal-rice.jpg" alt="구운 채소와 생선을 올린 계절 덮밥" width="1152" height="864" />
+              <div>
+                <p class="menu-category">요리</p>
+                <h3>계절 덮밥 정식</h3>
+                <p>구운 채소와 생선을 올린 밥에 국을 곁들입니다.</p>
+              </div>
+              <p class="menu-price">24,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="side">
+              <img src="assets/images/miso-sides.jpg" alt="미소된장국과 작은 반찬" width="1024" height="1024" />
+              <div>
+                <p class="menu-category">곁들임</p>
+                <h3>미소된장국과 반찬</h3>
+                <p>된장국, 나물, 절임 채소를 작은 상에 담습니다.</p>
+              </div>
+              <p class="menu-price">8,000원</p>
+            </article>
+
+            <article class="menu-item" data-category="side">
+              <img src="assets/images/matcha-wagashi.jpg" alt="말차와 분홍 화과자" width="1152" height="864" />
+              <div>
+                <p class="menu-category">곁들임</p>
+                <h3>말차와 화과자</h3>
+                <p>식사 뒤에 내는 말차와 계절 화과자입니다.</p>
+              </div>
+              <p class="menu-price">12,000원</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 4. 음식 사진 갤러리 ========== -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <header class="section-head">
+            <p class="section-kicker">Gallery</p>
+            <h2>음식 사진 갤러리</h2>
+            <p class="section-lead">
+              사진을 누르면 크게 볼 수 있습니다. 좌우 버튼이나 키보드로 넘길 수 있습니다.
+            </p>
+          </header>
+
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-gallery-index="0">
+              <img src="assets/images/hero-kaiseki.jpg" alt="계절 가이세키 상차림" width="1280" height="720" />
+              <span>계절 가이세키</span>
+            </button>
+            <button class="gallery-item" type="button" data-gallery-index="1">
+              <img src="assets/images/sashimi.jpg" alt="모둠 사시미" width="1152" height="864" />
+              <span>모둠 사시미</span>
+            </button>
+            <button class="gallery-item" type="button" data-gallery-index="2">
+              <img src="assets/images/grilled-fish.jpg" alt="생선 소금구이" width="1152" height="864" />
+              <span>생선 소금구이</span>
+            </button>
+            <button class="gallery-item" type="button" data-gallery-index="3">
+              <img src="assets/images/tempura.jpg" alt="제철 튀김" width="1152" height="864" />
+              <span>제철 튀김</span>
+            </button>
+            <button class="gallery-item" type="button" data-gallery-index="4">
+              <img src="assets/images/wagyu.jpg" alt="와규 구이" width="1152" height="864" />
+              <span>와규 구이</span>
+            </button>
+            <button class="gallery-item" type="button" data-gallery-index="5">
+              <img src="assets/images/chawanmushi.jpg" alt="차완무시" width="1152" height="864" />
+              <span>차완무시</span>
+            </button>
+            <button class="gallery-item" type="button" data-gallery-index="6">
+              <img src="assets/images/seasonal-rice.jpg" alt="계절 덮밥" width="1152" height="864" />
+              <span>계절 덮밥</span>
+            </button>
+            <button class="gallery-item" type="button" data-gallery-index="7">
+              <img src="assets/images/matcha-wagashi.jpg" alt="말차와 화과자" width="1152" height="864" />
+              <span>말차와 화과자</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 5. 영업시간 ========== -->
+      <section class="section section-alt" id="hours">
+        <div class="container hours-grid">
+          <div>
+            <p class="section-kicker">Hours</p>
+            <h2>영업시간</h2>
+            <p class="section-lead">
+              아래 시간은 가상 음식점의 예시 운영 시간입니다. 오늘 요일은 표시가 켜집니다.
+            </p>
+          </div>
+
+          <div class="hours-card">
+            <table class="hours-table">
+              <caption class="sr-only">코모레비 가상 영업시간</caption>
+              <tbody>
+                <tr data-day="1">
+                  <th scope="row">월요일</th>
+                  <td>정기 휴무</td>
+                </tr>
+                <tr data-day="2">
+                  <th scope="row">화요일</th>
+                  <td>11:30–14:30 · 17:30–21:30</td>
+                </tr>
+                <tr data-day="3">
+                  <th scope="row">수요일</th>
+                  <td>11:30–14:30 · 17:30–21:30</td>
+                </tr>
+                <tr data-day="4">
+                  <th scope="row">목요일</th>
+                  <td>11:30–14:30 · 17:30–21:30</td>
+                </tr>
+                <tr data-day="5">
+                  <th scope="row">금요일</th>
+                  <td>11:30–14:30 · 17:30–21:30</td>
+                </tr>
+                <tr data-day="6">
+                  <th scope="row">토요일</th>
+                  <td>12:00–21:00</td>
+                </tr>
+                <tr data-day="0">
+                  <th scope="row">일요일</th>
+                  <td>12:00–21:00</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hours-note">마지막 주문은 마감 1시간 전입니다. 브레이크 타임에는 문을 닫습니다.</p>
+            <p class="hours-today" id="hours-today" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 6. 매장 위치 ========== -->
+      <section class="section" id="location">
+        <div class="container location-grid">
+          <div>
+            <p class="section-kicker">Location</p>
+            <h2>매장 위치</h2>
+            <p class="section-lead">
+              아래 주소와 전화번호는 실제 장소가 아닌 가상 정보입니다.
+            </p>
+
+            <dl class="location-list">
+              <div>
+                <dt>주소</dt>
+                <dd>서울특별시 가상구 달빛로 17, 코모레비 빌딩 2층</dd>
+              </div>
+              <div>
+                <dt>찾아오는 길</dt>
+                <dd>가상 지하철 달빛역 2번 출구에서 도보 5분, 은행나무 길을 따라 직진합니다.</dd>
+              </div>
+              <div>
+                <dt>전화</dt>
+                <dd>02-000-0000 <span class="muted">(연결되지 않는 예시 번호)</span></dd>
+              </div>
+              <div>
+                <dt>좌석</dt>
+                <dd>테이블 8석, 다다미 룸 2실. 실제 예약은 받지 않습니다.</dd>
+              </div>
+            </dl>
+
+            <button class="btn btn-reserve" type="button" data-open-reserve>예약 문의</button>
+          </div>
+
+          <!-- 실제 지도 대신, 가상 위치를 설명하는 그림 지도입니다 -->
+          <figure class="map-card" aria-labelledby="map-title">
+            <div class="map-art" aria-hidden="true">
+              <span class="map-road map-road-h"></span>
+              <span class="map-road map-road-v"></span>
+              <span class="map-block map-block-a"></span>
+              <span class="map-block map-block-b"></span>
+              <span class="map-pin">코모레비</span>
+              <span class="map-station">달빛역</span>
+            </div>
+            <figcaption id="map-title">가상 약도 · 실제 지도와 연결되어 있지 않습니다</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ========== 7. 예약 문의 ========== -->
+      <section class="section section-reserve" id="reserve">
+        <div class="container reserve-panel">
+          <div>
+            <p class="section-kicker">Reservation</p>
+            <h2>예약 문의</h2>
+            <p>
+              버튼을 누르면 문의 창이 열립니다. 이 사이트에는 서버가 없어서
+              실제 예약은 접수되지 않고, 입력값만 확인합니다.
+            </p>
+          </div>
+          <button class="btn btn-light" type="button" data-open-reserve>예약 문의하기</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> 코모레비 · 포트폴리오용 가상 음식점</p>
+        <a href="#home">맨 위로</a>
+      </div>
+    </footer>
+
+    <!-- 사진을 크게 보는 창 -->
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div
+        class="lightbox-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightbox-caption"
+      >
+        <button class="lightbox-close" type="button" data-close-lightbox aria-label="사진 닫기">닫기</button>
+        <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진">이전</button>
+        <img id="lightbox-image" alt="" />
+        <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진">다음</button>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <!-- 예약 문의 창. 평소에는 숨겨 두고, 버튼을 누르면 엽니다 -->
+    <dialog class="reserve-dialog" id="reserve-dialog" aria-labelledby="reserve-title">
+      <form class="reserve-form" id="reserve-form" novalidate>
+        <div class="dialog-head">
+          <div>
+            <p class="section-kicker">Reservation</p>
+            <h2 id="reserve-title">예약 문의</h2>
+          </div>
+          <button class="dialog-close" type="button" data-close-reserve aria-label="예약 창 닫기">닫기</button>
+        </div>
+
+        <p class="dialog-note">
+          가상 음식점이므로 문의 내용은 전송되지 않습니다. 입력 형식만 확인합니다.
+        </p>
+
+        <div class="field">
+          <label for="guest-name">이름</label>
+          <input id="guest-name" name="name" type="text" autocomplete="name" required maxlength="40" />
+          <p class="field-error" id="name-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="guest-phone">연락처</label>
+          <input id="guest-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="010-0000-0000" />
+          <p class="field-error" id="phone-error"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="guest-date">희망 날짜</label>
+            <input id="guest-date" name="date" type="date" required />
+            <p class="field-error" id="date-error"></p>
+          </div>
+          <div class="field">
+            <label for="guest-time">희망 시간</label>
+            <select id="guest-time" name="time" required>
+              <option value="">시간을 선택하세요</option>
+              <option value="11:30">11:30</option>
+              <option value="12:30">12:30</option>
+              <option value="13:30">13:30</option>
+              <option value="17:30">17:30</option>
+              <option value="18:30">18:30</option>
+              <option value="19:30">19:30</option>
+            </select>
+            <p class="field-error" id="time-error"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="guest-count">인원</label>
+          <select id="guest-count" name="count" required>
+            <option value="">인원을 선택하세요</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명</option>
+          </select>
+          <p class="field-error" id="count-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="guest-note">요청 사항 <span class="muted">(선택)</span></label>
+          <textarea id="guest-note" name="note" rows="3" maxlength="200" placeholder="알레르기나 좌석 요청이 있으면 적어 주세요"></textarea>
+        </div>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <button class="btn btn-reserve" type="submit">문의 내용 확인</button>
+      </form>
+    </dialog>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

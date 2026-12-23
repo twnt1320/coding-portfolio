@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="코모레비">
+  <rect width="64" height="64" rx="14" fill="#2a211c"/>
+  <circle cx="32" cy="30" r="14" fill="none" stroke="#c4a574" stroke-width="2"/>
+  <path d="M32 18v24M22 30h20" stroke="#f3eadc" stroke-width="1.6"/>
+  <text x="32" y="54" text-anchor="middle" font-family="serif" font-size="9" fill="#c4a574">木</text>
+</svg>
