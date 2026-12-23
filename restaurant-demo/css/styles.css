@@ -269,10 +269,6 @@ ul {
   border-color: rgba(247, 241, 232, 0.45);
 }
 
-.section-reserve .btn-light {
-  color: #f7f1e8;
-}
-
 /* ---------- 6. 메인 화면 ---------- */
 .hero {
   position: relative;
@@ -474,7 +470,8 @@ ul {
   margin: 2px 0 4px;
 }
 
-.menu-item p {
+/* 설명 글만 흐린 색으로 두고, 분류와 가격은 아래 규칙이 따로 정합니다 */
+.menu-item div p:not(.menu-category) {
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -680,7 +677,7 @@ ul {
   box-shadow: none;
 }
 
-.section-reserve p {
+.section-reserve .reserve-panel p:not(.section-kicker) {
   max-width: 36rem;
   color: rgba(247, 241, 232, 0.8);
 }
@@ -852,10 +849,18 @@ body.lightbox-open .site-header {
   border-color: #9d2b22;
 }
 
+.field-hint,
 .field-error {
-  min-height: 1.2em;
   color: #9d2b22;
   font-size: 0.85rem;
+}
+
+.field-hint {
+  color: var(--muted);
+}
+
+.field-error {
+  min-height: 1.2em;
 }
 
 .form-status {
@@ -874,9 +879,6 @@ body.lightbox-open .site-header {
 
 /* ---------- 16. 태블릿과 모바일 ---------- */
 @media (max-width: 960px) {
-  .about-grid,
-  .hours-grid,
-  .location-grid,
   .gallery-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -968,6 +970,10 @@ body.lightbox-open .site-header {
     grid-template-columns: 1fr 1fr;
   }
 
+  .gallery-item {
+    min-height: 150px;
+  }
+
   .gallery-item img {
     height: 150px;
   }
@@ -984,10 +990,6 @@ body.lightbox-open .site-header {
   }
 
   .btn {
-    width: 100%;
-  }
-
-  .site-nav .btn {
     width: 100%;
   }
 }

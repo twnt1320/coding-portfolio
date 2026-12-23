@@ -10,11 +10,27 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   const header = document.getElementById("site-header");
+  const banner = document.querySelector(".demo-banner");
   const navToggle = document.getElementById("nav-toggle");
   const siteNav = document.getElementById("site-nav");
   const navLinks = document.querySelectorAll(".nav-list a");
   const sections = document.querySelectorAll("main section[id]");
   const yearEl = document.getElementById("year");
+
+  // 안내 문구가 두 줄이 되어도 헤더가 그 아래에 붙도록 실제 높이를 기록합니다.
+  function syncBannerHeight() {
+    if (!banner) {
+      return;
+    }
+
+    document.documentElement.style.setProperty("--banner-h", banner.offsetHeight + "px");
+  }
+
+  syncBannerHeight();
+  window.addEventListener("resize", syncBannerHeight);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncBannerHeight);
+  }
 
   // 푸터의 연도를 올해로 넣습니다.
   if (yearEl) {
@@ -236,21 +252,95 @@ document.addEventListener("DOMContentLoaded", function () {
   const dateInput = document.getElementById("guest-date");
   const openButtons = document.querySelectorAll("[data-open-reserve]");
   const closeButtons = document.querySelectorAll("[data-close-reserve]");
+  const timeSelect = document.getElementById("guest-time");
+  let lastReserveButton = null;
 
-  // 오늘 이전 날짜는 고를 수 없게 합니다.
-  if (dateInput) {
+  function updateDateMin() {
+    if (!dateInput) {
+      return;
+    }
+
     const now = new Date();
     const month = String(now.getMonth() + 1).padStart(2, "0");
     const day = String(now.getDate()).padStart(2, "0");
     dateInput.min = now.getFullYear() + "-" + month + "-" + day;
   }
 
-  function openReserveDialog() {
+  // 오늘 이전 날짜는 고를 수 없게 합니다.
+  updateDateMin();
+
+  function getWeekday(dateValue) {
+    const parts = dateValue.split("-");
+    const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return date.getDay();
+  }
+
+  // 영업시간과 마지막 주문 시각에 맞는 예약 시간만 고를 수 있게 합니다.
+  function allowedTimes(dateValue) {
+    if (!dateValue) {
+      return ["11:30", "12:30", "13:30", "17:30", "18:30", "19:30"];
+    }
+
+    const weekday = getWeekday(dateValue);
+    if (weekday === 1) {
+      return [];
+    }
+
+    // 주말은 12:00에 문을 열므로 11:30은 선택할 수 없습니다.
+    if (weekday === 0 || weekday === 6) {
+      return ["12:30", "13:30", "17:30", "18:30", "19:30"];
+    }
+
+    return ["11:30", "12:30", "13:30", "17:30", "18:30", "19:30"];
+  }
+
+  function refreshTimeOptions() {
+    if (!timeSelect) {
+      return;
+    }
+
+    const allowed = allowedTimes(dateInput ? dateInput.value : "");
+    Array.from(timeSelect.options).forEach(function (option) {
+      if (!option.value) {
+        return;
+      }
+
+      option.disabled = allowed.indexOf(option.value) === -1;
+    });
+
+    if (timeSelect.value && allowed.indexOf(timeSelect.value) === -1) {
+      timeSelect.value = "";
+    }
+
+    const hint = document.getElementById("time-hint");
+    if (!hint) {
+      return;
+    }
+
+    const weekday = dateInput && dateInput.value ? getWeekday(dateInput.value) : -1;
+    if (weekday === 0 || weekday === 6) {
+      hint.textContent = "주말은 12:00에 문을 열어 11:30을 선택할 수 없습니다.";
+    } else if (weekday === 1) {
+      hint.textContent = "월요일은 정기 휴무입니다.";
+    } else {
+      hint.textContent = "";
+    }
+  }
+
+  refreshTimeOptions();
+
+  if (dateInput) {
+    dateInput.addEventListener("change", refreshTimeOptions);
+  }
+
+  function openReserveDialog(event) {
+    lastReserveButton = event.currentTarget;
     setMenuOpen(false);
     if (formStatus) {
       formStatus.textContent = "";
       formStatus.classList.remove("is-ok", "is-error");
     }
+    refreshTimeOptions();
     if (reserveDialog && typeof reserveDialog.showModal === "function") {
       reserveDialog.showModal();
       document.getElementById("guest-name").focus();
@@ -261,6 +351,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (reserveDialog && reserveDialog.open) {
       reserveDialog.close();
     }
+
+    if (lastReserveButton) {
+      lastReserveButton.focus();
+    }
   }
 
   openButtons.forEach(function (button) {
@@ -270,6 +364,21 @@ document.addEventListener("DOMContentLoaded", function () {
   closeButtons.forEach(function (button) {
     button.addEventListener("click", closeReserveDialog);
   });
+
+  // 예약 창 바깥의 어두운 배경을 누르면 닫습니다.
+  if (reserveDialog) {
+    reserveDialog.addEventListener("click", function (event) {
+      if (event.target === reserveDialog) {
+        closeReserveDialog();
+      }
+    });
+
+    reserveDialog.addEventListener("close", function () {
+      if (lastReserveButton) {
+        lastReserveButton.focus();
+      }
+    });
+  }
 
   function setFieldError(fieldId, errorId, message) {
     const field = document.getElementById(fieldId);
@@ -297,9 +406,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function isMonday(dateValue) {
     // 날짜 문자열은 시간대 차이로 요일이 밀리지 않게 나누어 읽습니다.
-    const parts = dateValue.split("-");
-    const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    return date.getDay() === 1;
+    return getWeekday(dateValue) === 1;
   }
 
   if (reserveForm) {
@@ -338,6 +445,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!time) {
         setFieldError("guest-time", "time-error", "희망 시간을 선택해 주세요.");
         firstInvalid = firstInvalid || document.getElementById("guest-time");
+      } else if (date && allowedTimes(date).indexOf(time) === -1) {
+        setFieldError("guest-time", "time-error", "선택한 날짜의 영업시간에 맞는 시간을 골라 주세요.");
+        firstInvalid = firstInvalid || document.getElementById("guest-time");
       }
 
       if (!count) {
@@ -358,13 +468,9 @@ document.addEventListener("DOMContentLoaded", function () {
         name + " 님, 문의 내용을 확인했습니다. 가상 음식점이라 실제 예약은 접수되지 않습니다.";
       formStatus.classList.add("is-ok");
       reserveForm.reset();
+      updateDateMin();
+      refreshTimeOptions();
       formStatus.scrollIntoView({ block: "nearest" });
-      if (dateInput) {
-        const now = new Date();
-        const month = String(now.getMonth() + 1).padStart(2, "0");
-        const day = String(now.getDate()).padStart(2, "0");
-        dateInput.min = now.getFullYear() + "-" + month + "-" + day;
-      }
     });
 
     reserveForm.addEventListener("input", function () {
